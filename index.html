@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101510">
+  <meta name="description" content="Игровое расследование: архивное дело 000 о нулевой комнате">
+  <title>Дело 000 — Каталог нулевой комнаты</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b100d;
+      --panel: #121915;
+      --panel2: #0e1511;
+      --line: #2b3a31;
+      --line-soft: rgba(118, 144, 121, .18);
+      --text: #e0e5da;
+      --muted: #9da99a;
+      --quiet: #667366;
+      --green: #b7c9a4;
+      --green2: #d9e7c7;
+      --amber: #c1a56f;
+      --red: #b7836d;
+      --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 70% 0%, rgba(80, 105, 75, .16), transparent 38rem),
+        linear-gradient(135deg, rgba(33, 48, 36, .12), transparent 38%),
+        var(--bg);
+      font: 13px/1.7 var(--mono);
+    }
+    body::before {
+      position: fixed;
+      z-index: 3;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      opacity: .14;
+      background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0, 0, 0, .35) 4px 5px);
+    }
+    a { color: var(--green2); }
+    button, input { font: inherit; }
+    .wrap { position: relative; z-index: 1; width: min(1120px, calc(100% - 32px)); margin: 28px auto; }
+    .frame { border: 1px solid #35443a; background: rgba(14, 20, 16, .95); box-shadow: 0 30px 90px rgba(0, 0, 0, .42); animation: open .7s ease-out both; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 52px; padding: 10px 24px; border-bottom: 1px solid var(--line); background: rgba(7, 11, 8, .6); color: var(--quiet); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .mast-left { display: flex; align-items: center; gap: 11px; }
+    .seal { display: inline-flex; width: 23px; height: 23px; align-items: center; justify-content: center; border: 1px solid #68775e; border-radius: 50%; color: var(--green); font-size: 11px; letter-spacing: 0; }
+    .state { display: inline-flex; align-items: center; gap: 8px; color: var(--amber); white-space: nowrap; }
+    .state i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px rgba(193, 165, 111, .55); animation: blink 2.4s ease-in-out infinite; }
+    .hero { position: relative; overflow: hidden; padding: clamp(30px, 6vw, 70px); border-bottom: 1px solid var(--line); }
+    .hero::after { position: absolute; right: 2%; bottom: -120px; width: 370px; height: 370px; border: 1px solid rgba(147, 173, 132, .09); border-radius: 50%; box-shadow: 0 0 0 28px rgba(147,173,132,.025), 0 0 0 56px rgba(147,173,132,.018); content: ""; pointer-events: none; }
+    .kicker, .label { margin: 0; color: #94a487; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 18px 0 18px; color: #e4e9dd; font: 600 clamp(39px, 8vw, 78px)/.98 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+    .hero-copy { max-width: 650px; margin: 0; color: #aeb8a9; font-size: clamp(13px, 1.8vw, 15px); line-height: 1.9; }
+    .case-line { display: flex; flex-wrap: wrap; gap: 9px 22px; margin-top: 30px; color: var(--quiet); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .case-line span { display: inline-flex; align-items: center; gap: 8px; }
+    .case-line span::before { width: 5px; height: 5px; border: 1px solid #718268; content: ""; }
+
+    .content { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .75fr); }
+    .main { padding: clamp(23px, 4vw, 42px); }
+    .side { padding: clamp(23px, 3.5vw, 38px); border-left: 1px solid var(--line); background: rgba(8, 13, 10, .45); }
+    .intro { max-width: 700px; margin: 11px 0 25px; color: var(--muted); line-height: 1.9; }
+    .dossier { border: 1px solid var(--line); background: #101712; }
+    .dossier-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); color: #91a085; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .paper-id { color: #63715f; }
+    .dossier-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .dossier-col { padding: 18px; }
+    .dossier-col + .dossier-col { border-left: 1px solid var(--line-soft); }
+    .dossier-col h3 { margin: 0 0 13px; color: var(--green); font-size: 10px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; }
+    .record { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 10px; min-height: 39px; border-top: 1px solid rgba(43, 58, 49, .6); color: #aab5a5; font-size: 10px; }
+    .record:first-of-type { border-top: 0; }
+    .record-id { color: #d0d9c8; }
+    .record small { color: var(--quiet); font-size: 9px; text-align: right; }
+    .record.orphan { margin: 3px -8px; padding: 0 8px; border: 1px dashed rgba(193, 165, 111, .44); background: rgba(193, 165, 111, .045); color: #d3c7a6; }
+    .record.orphan .record-id { color: #e1c98f; }
+    .plan-note { margin: 11px 0 0; color: var(--quiet); font-size: 9px; line-height: 1.7; }
+    .map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 4px; }
+    .room { display: grid; min-height: 72px; place-content: center; gap: 3px; border: 1px solid #3b4b3b; background: rgba(108, 132, 95, .08); text-align: center; }
+    .room b { color: #cad7bd; font-size: 12px; font-weight: 500; }
+    .room span { color: var(--quiet); font-size: 8px; }
+    .map-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; color: #647064; font-size: 8px; letter-spacing: .08em; }
+
+    .task { margin-top: 23px; padding: 18px; border-left: 2px solid #8a9b72; background: rgba(112, 137, 95, .075); }
+    .task p { margin: 7px 0 0; color: #c3ccbc; line-height: 1.85; }
+    .search { display: flex; gap: 8px; margin-top: 17px; }
+    .search input { min-width: 0; flex: 1; padding: 11px 12px; border: 1px solid #3b4a3e; outline: none; background: #0a100c; color: var(--text); font-size: 12px; }
+    .search input::placeholder { color: #657264; }
+    .search input:focus { border-color: #9bad82; box-shadow: 0 0 0 2px rgba(155, 173, 130, .12); }
+    .search button, .sound-button { padding: 10px 14px; border: 1px solid #566a52; background: #1a251b; color: #d4dfca; font-size: 9px; letter-spacing: .1em; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+    .search button:hover, .sound-button:hover { border-color: #94a985; background: #243126; }
+    .search button:focus-visible, .sound-button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .result { min-height: 28px; margin: 12px 0 0; color: var(--quiet); font-size: 10px; }
+    .result-card { margin-top: 12px; padding: 15px; border: 1px solid #5b6547; background: rgba(178, 191, 142, .07); animation: appear .35s ease-out both; }
+    .result-card[hidden] { display: none; }
+    .result-card .label { color: #b5c293; }
+    .result-card h3 { margin: 7px 0 8px; color: #e1e8d4; font: 600 18px var(--serif); }
+    .result-card p { margin: 6px 0; color: #aeb9a3; font-size: 10px; }
+    .time-mark { display: inline-block; margin-top: 9px; padding: 4px 8px; border: 1px solid rgba(193, 165, 111, .4); color: #dfc990; letter-spacing: .08em; }
+    .hints { margin-top: 18px; border-top: 1px solid var(--line-soft); }
+    .hints summary { padding: 12px 0 0; color: #829178; font-size: 9px; letter-spacing: .11em; cursor: pointer; }
+    .hints p { margin: 8px 0 0; color: var(--quiet); font-size: 10px; }
+
+    .side-block + .side-block { margin-top: 28px; padding-top: 23px; border-top: 1px solid var(--line); }
+    .side .label { color: #86967d; }
+    .quote { margin: 13px 0 0; padding: 13px 14px; border-left: 1px solid #566a53; background: rgba(117, 139, 102, .055); color: #abb6a6; font: italic 14px/1.7 var(--serif); }
+    .quote cite { display: block; margin-top: 9px; color: #73806f; font: normal 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .note-box { margin-top: 12px; color: var(--quiet); font-size: 10px; line-height: 1.8; }
+    .seal-large { display: grid; width: 110px; height: 110px; place-items: center; margin: 21px auto 0; border: 1px solid rgba(132, 153, 117, .35); border-radius: 50%; color: rgba(161, 181, 139, .62); font: 15px var(--serif); letter-spacing: .12em; box-shadow: inset 0 0 28px rgba(124, 152, 108, .06), 0 0 34px rgba(124, 152, 108, .04); }
+    .sound-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+    .sound-button { flex: 1; text-align: left; }
+    .sound-state { color: #687365; font-size: 8px; }
+    .sound-note { margin: 7px 0 0; color: #586458; font-size: 8px; }
+    footer { display: flex; justify-content: space-between; gap: 12px; padding: 15px 24px; border-top: 1px solid var(--line); color: #5e6a5e; font-size: 8px; letter-spacing: .11em; text-transform: uppercase; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @keyframes open { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blink { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+    @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 780px) { .content { grid-template-columns: 1fr; } .side { border-top: 1px solid var(--line); border-left: 0; } }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 18px, 1120px); margin: 9px auto; }
+      .masthead { padding-inline: 14px; font-size: 8px; }
+      .hero { padding: 28px 20px; }
+      .main, .side { padding: 20px 16px; }
+      .dossier-grid { grid-template-columns: 1fr; }
+      .dossier-col + .dossier-col { border-top: 1px solid var(--line-soft); border-left: 0; }
+      .search { flex-direction: column; }
+      .search button { min-height: 42px; }
+      footer { flex-direction: column; padding-inline: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="frame">
+      <header class="masthead">
+        <div class="mast-left"><span class="seal" aria-hidden="true">А</span><span>Архив неучтённых пространств</span></div>
+        <div class="state"><i aria-hidden="true"></i> МИГРАЦИЯ КАТАЛОГА</div>
+      </header>
+
+      <section class="hero" aria-labelledby="title">
+        <p class="kicker">Публичный архив // Дело 000</p>
+        <h1 id="title">Каталог нулевой комнаты</h1>
+        <p class="hero-copy">При переносе старого каталога обнаружилась запись о комнате, которой нет на плане. Архивистка Мира считает, что помещение использовали. Инженер Лев называет запись ошибкой. До публикации каталога нужно установить, что произошло.</p>
+        <div class="case-line"><span>Кейс: 000</span><span>Статус: не подтверждён</span><span>Доступ: открыт</span></div>
+      </section>
+
+      <div class="content">
+        <section class="main" aria-labelledby="task-heading">
+          <p class="label" id="task-heading">Первичная сверка // каталог и план</p>
+          <p class="intro">Ниже — выдержка из публичного каталога и фрагмент утверждённого плана. Сравни номера записей с обозначениями на плане. Одна карточка не соответствует ни одному отмеченному помещению.</p>
+
+          <section class="dossier" aria-label="Сравнение каталога и плана">
+            <div class="dossier-head"><span>Ведомость помещений</span><span class="paper-id">Копия 01 / без подписи</span></div>
+            <div class="dossier-grid">
+              <div class="dossier-col">
+                <h3>Публичный каталог</h3>
+                <div class="record"><span class="record-id">01</span><span>Выставочный зал</span><small>этаж 1</small></div>
+                <div class="record"><span class="record-id">02</span><span>Хранилище</span><small>этаж 1</small></div>
+                <div class="record"><span class="record-id">03</span><span>Реставрационная</span><small>этаж 2</small></div>
+                <div class="record orphan"><span class="record-id">00</span><span>Звуковая установка</span><small>этаж —</small></div>
+                <p class="plan-note">Запись 00 скрыта из общего экспорта. Причина не указана.</p>
+              </div>
+              <div class="dossier-col">
+                <h3>План здания / лист А</h3>
+                <div class="map" aria-label="На плане отмечены помещения 01, 02 и 03">
+                  <div class="room"><b>01</b><span>ЗАЛ</span></div>
+                  <div class="room"><b>02</b><span>СКЛАД</span></div>
+                  <div class="room"><b>03</b><span>МАСТЕРСКАЯ</span></div>
+                </div>
+                <div class="map-foot"><span>СЕВЕР ↑</span><span>МАСШТАБ НЕ СОХРАНЁН</span></div>
+                <p class="plan-note">Лист проверен при переносе. Дополнительных помещений на копии нет.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="task" aria-labelledby="task-title">
+            <p class="label" id="task-title">Задание 01 // аномальная запись</p>
+            <p>Найди номер карточки, которой нет на плане, и запроси её в архиве по номеру.</p>
+            <form class="search" id="archive-search">
+              <label class="sr-only" for="record-id">Номер карточки</label>
+              <input id="record-id" name="record" maxlength="2" inputmode="numeric" autocomplete="off" placeholder="Номер карточки: 00" aria-describedby="search-help">
+              <button type="submit">ИСКАТЬ В АРХИВЕ</button>
+            </form>
+            <span class="sr-only" id="search-help">Сравните номера каталога и плана, затем введите двухзначный номер карточки.</span>
+            <p class="result" id="search-status" aria-live="polite">Поиск работает только по карточкам из этой ведомости.</p>
+            <div class="result-card" id="record-result" hidden>
+              <p class="label">Архивная карточка // восстановлена</p>
+              <h3>Временная звуковая установка</h3>
+              <p>Период работы: ноябрь 2014</p>
+              <p>Номер помещения: не присвоен</p>
+              <p>Публичная запись: скрыта</p>
+              <span class="time-mark">ПОЛЕ «ВРЕМЯ ЗАПИСИ»: 09:26</span>
+              <p>На обороте: «Сверить отметку времени с журналом сеанса».</p>
+            </div>
+            <details class="hints">
+              <summary>Подсказки к заданию</summary>
+              <p>Сначала сравни только номера. Названия помещений могут отличаться.</p>
+            </details>
+          </section>
+        </section>
+
+        <aside class="side" aria-label="Свидетельства по делу">
+          <section class="side-block">
+            <p class="label">Из заметок сотрудников</p>
+            <blockquote class="quote">«Я помню, как посетители заходили туда слушать запись. Это было временно, но это было».<cite>Мира // архивистка</cite></blockquote>
+            <blockquote class="quote">«В утверждённом плане такого помещения нет. Запись могла появиться при переносе данных».<cite>Лев // инженер каталога</cite></blockquote>
+            <p class="note-box">Обе заметки приложены к одной заявке. Ни одна не содержит ссылки на первичный документ.</p>
+          </section>
+          <section class="side-block">
+            <p class="label">Печать дела</p>
+            <div class="seal-large" aria-hidden="true">ROOM<br>00</div>
+            <p class="note-box">Это расследование полностью вымышленное. Для решения используйте материалы игрового архива.</p>
+          </section>
+          <section class="side-block">
+            <p class="label">Фоновый сигнал</p>
+            <div class="sound-row"><button class="sound-button" id="sound-toggle" type="button" aria-pressed="false">ВКЛЮЧИТЬ ТИХИЙ ШУМ</button><span class="sound-state" id="sound-state">ВЫКЛ</span></div>
+            <p class="sound-note">Звук запускается только по нажатию и выключается той же кнопкой.</p>
+            <span class="sr-only" id="sound-announcement" aria-live="polite"></span>
+          </section>
+        </aside>
+      </div>
+
+      <footer><span>Архив неучтённых пространств // Запись 000</span><span>Учебная копия / вымышленное расследование</span></footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var searchForm = document.getElementById('archive-search');
+      var recordInput = document.getElementById('record-id');
+      var searchStatus = document.getElementById('search-status');
+      var recordResult = document.getElementById('record-result');
+
+      searchForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var value = recordInput.value.replace(/\s/g, '').padStart(2, '0');
+        recordResult.hidden = true;
+        if (value === '00') {
+          searchStatus.textContent = 'Карточка найдена. Поле времени отмечено как требующее сверки.';
+          recordResult.hidden = false;
+        } else if (value === '01' || value === '02' || value === '03') {
+          searchStatus.textContent = 'Эта карточка уже привязана к помещению на плане. Проверь другие номера.';
+        } else {
+          searchStatus.textContent = 'Ведомость не содержит карточку с таким номером.';
+        }
+      });
+
+      var soundButton = document.getElementById('sound-toggle');
+      var soundState = document.getElementById('sound-state');
+      var soundAnnouncement = document.getElementById('sound-announcement');
+      var audioContext = null;
+      var oscillator = null;
+      var gain = null;
+
+      function stopSound() {
+        if (audioContext) {
+          try { if (oscillator) oscillator.stop(); } catch (error) {}
+          audioContext.close();
+        }
+        audioContext = null;
+        oscillator = null;
+        gain = null;
+      }
+
+      soundButton.addEventListener('click', function () {
+        var active = soundButton.getAttribute('aria-pressed') === 'true';
+        if (active) {
+          stopSound();
+          soundButton.setAttribute('aria-pressed', 'false');
+          soundButton.textContent = 'ВКЛЮЧИТЬ ТИХИЙ ШУМ';
+          soundState.textContent = 'ВЫКЛ';
+          soundAnnouncement.textContent = 'Фоновый шум выключен.';
+          return;
+        }
+        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          soundAnnouncement.textContent = 'Звук не поддерживается этим браузером.';
+          return;
+        }
+        audioContext = new AudioContextClass();
+        oscillator = audioContext.createOscillator();
+        gain = audioContext.createGain();
+        oscillator.type = 'triangle';
+        oscillator.frequency.value = 52;
+        gain.gain.value = 0.008;
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        soundButton.setAttribute('aria-pressed', 'true');
+        soundButton.textContent = 'ВЫКЛЮЧИТЬ ТИХИЙ ШУМ';
+        soundState.textContent = 'ВКЛ';
+        soundAnnouncement.textContent = 'Тихий фоновый шум включён.';
+      });
+
+      window.addEventListener('pagehide', stopSound);
+    }());
+  </script>
+</body>
+</html>
